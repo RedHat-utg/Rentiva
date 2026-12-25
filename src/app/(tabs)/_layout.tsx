@@ -42,6 +42,15 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name='search'
+        options={{
+          title: 'Search',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons name='search' size={size} color={focused ? colors.primary : colors.textSecondary} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

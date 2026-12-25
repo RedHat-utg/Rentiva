@@ -1,5 +1,5 @@
 import { Meal } from '@/storage/meals';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import MealItem from './MealItem';
 
 type RecentMealsProps = {
@@ -9,8 +9,9 @@ type RecentMealsProps = {
 
 export default function RecentMeals({ meals, onDelete }: RecentMealsProps) {
   return (
-    <View style={{ marginTop: 30 }}>
+    <View style={styles.container}>
       <Text style={styles.sectionTitle}>Recent Meals</Text>
+    <ScrollView style={{ marginTop: 10 }} showsVerticalScrollIndicator={false}>
       {meals.length === 0 ? (
         <Text style={styles.empty}>No meals logged yet.</Text>
       ) : (
@@ -29,11 +30,16 @@ export default function RecentMeals({ meals, onDelete }: RecentMealsProps) {
             />
           ))
       )}
+    </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginTop: 5,
+  },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',

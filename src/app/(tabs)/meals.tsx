@@ -25,14 +25,14 @@ export default function AllMealsScreen() {
   );
 
   return (
-    <ScrollView style={globalStyles.container}>
+    <View style={globalStyles.container}>
       <View style={globalStyles.header}>
         <Text style={globalStyles.title}>All Meals</Text>
         <TouchableOpacity onPress={handleClearAll}>
           <Text style={styles.clearButton}>Clear All</Text>
         </TouchableOpacity>
       </View>
-      <View style={{ marginTop: 30 }}>
+      <ScrollView style={{ marginTop: 30 }} showsVerticalScrollIndicator={false}>
         {meals.length === 0 ? (
           <Text style={globalStyles.empty}>No meals logged yet.</Text>
         ) : (
@@ -49,8 +49,8 @@ export default function AllMealsScreen() {
             />
           ))
         )}
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 

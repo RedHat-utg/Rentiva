@@ -8,7 +8,7 @@ import { getMeals, Meal } from '@/storage/meals';
 import { globalStyles } from '@/styles/global';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 
 
@@ -28,7 +28,7 @@ export default function HomeScreen() {
   );
 
   return (
-    <ScrollView style={globalStyles.container}>
+    <View style={globalStyles.container}>
       <View style={globalStyles.header}>
         <Text style={globalStyles.title}>MacroZone</Text>
         <ShareButton meals={meals} />
@@ -38,6 +38,6 @@ export default function HomeScreen() {
       <CopyButton meals={meals} />
       <ReminderToggle />
       <RecentMeals meals={meals} onDelete={loadMeals} />
-    </ScrollView>
+    </View>
   );
 }
