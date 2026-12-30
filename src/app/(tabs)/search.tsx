@@ -126,6 +126,9 @@ export default function Search({ listings = [], onSearchArea, onSelectListing }:
         ref={map}
         style={styles.fill}
         logo={false}
+        compass
+        compassHiddenFacingNorth={true}
+        compassPosition={{ top: 70, left: 22 }}
         mapStyle={satellite ? SATELLITE_STYLE : places ? NAVY_STYLE : CLEAN_STYLE}
         onRegionDidChange={(e) => {
           const { center, bounds, userInteraction } = e.nativeEvent;
@@ -185,7 +188,15 @@ export default function Search({ listings = [], onSearchArea, onSelectListing }:
       )}
 
       {!drawing && (<>
-      <View style={styles.searchBar}>
+      <Pressable
+        style={styles.filter}
+        onPress={() => Alert.alert("Filters", "Coming soon")}
+        accessibilityRole="button"
+        accessibilityLabel="Filters"
+      >
+        <Ionicons name="options-outline" size={24} color="#64B5FF" style={{ transform: [{ rotate: "90deg" }] }} />
+      </Pressable>
+      <View style={[styles.searchBar, { left: 80 }]}>
         <Ionicons name="search" size={20} color="#9FB3C8" />
         <TextInput
           style={styles.input}
@@ -238,4 +249,5 @@ const styles = StyleSheet.create({
   price: { backgroundColor: "#64B5FF", borderColor: "#fff", borderWidth: 2, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4 },
   priceText: { color: "#06182D", fontWeight: "800", fontSize: 13 },
   pin: { width: 24, height: 24, borderRadius: 12, backgroundColor: "#F2525D", borderWidth: 4, borderColor: "#fff" },
+  filter: { position: "absolute", top: 56, left: 16, width: 52, height: 52, borderRadius: 26, alignItems: "center", justifyContent: "center", backgroundColor: "#22252D", ...shadow },
 });
